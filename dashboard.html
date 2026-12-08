@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard – Presensi Expo 2026</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Lato:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <main>
+      <div class="topbar">
+        <span class="tag">Dashboard Admin</span
+        ><button class="out sm" id="logout">Keluar</button>
+      </div>
+      <h1>Presensi <span class="gt">Expo Pendidikan Multimedia</span></h1>
+      <p class="sub">
+        “Creative Minds, Digital Realities” — mengisi form registrasi otomatis
+        tercatat sebagai hadir.
+      </p>
+      <div class="stats">
+        <div class="st"><b id="sTot">0</b><span>Total tercatat</span></div>
+        <div class="st"><b id="sHad">0</b><span>Sudah hadir</span></div>
+        <div class="st"><b id="sBel">0</b><span>Belum hadir</span></div>
+        <div class="st"><b id="sPct">0%</b><span>Kehadiran</span></div>
+      </div>
+      <div class="bar"><i id="pb"></i></div>
+      <div class="card">
+        <h3 style="margin: 0 0 8px">Halaman registrasi</h3>
+        <div class="tools">
+          <a class="btn o sm" href="peserta.html" target="_blank">Peserta</a
+          ><a class="btn o sm" href="panitia.html" target="_blank">Panitia</a
+          ><a class="btn o sm" href="tamu.html" target="_blank"
+            >Tamu undangan</a
+          >
+          <a class="btn o sm" href="gladi.html" target="_blank">Gladi</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tools">
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari nama, instansi, atau jabatan…"
+          />
+          <select id="fs">
+            <option value="">Semua status</option>
+            <option value="1">Hadir</option>
+            <option value="0">Belum hadir</option>
+          </select>
+        </div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <div class="card">
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Instansi / Jabatan</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>Belum ada data.</div>
+      </div>
+      <div class="card">
+        <h3 style="margin: 0 0 10px">Excel / Spreadsheet</h3>
+        <div class="tools">
+          <input id="file" type="file" accept=".csv" hidden />
+          <button class="o" id="imp">Impor CSV</button>
+          <a class="btn" href="api/attendees.php?action=export"
+            >Ekspor CSV (buka di Excel/Sheets)</a
+          >
+          <button class="out" id="rst">Reset kehadiran</button>
+        </div>
+        <p class="note">
+          Impor CSV berkolom <b>Nama, Kategori</b> (Peserta/Panitia/Tamu),
+          <b>Instansi, Jabatan, WhatsApp</b>. Data impor berstatus belum hadir
+          sampai registrasi atau check-in. Di Excel/Sheets: Simpan sebagai CSV.
+        </p>
+        <div class="msg" id="msg"></div>
+      </div>
+    </main>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>

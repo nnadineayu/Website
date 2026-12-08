@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registrasi Tamu Undangan – Expo 2026</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Lato:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <main class="narrow">
+      <span class="tag">Registrasi &amp; kehadiran</span>
+      <h1>Tamu <span class="gt">Undangan</span></h1>
+      <p class="sub">
+        “Creative Minds, Digital Realities” — Expo Pendidikan Multimedia 2026.
+        Setelah dikirim, kehadiranmu langsung tercatat.
+      </p>
+      <div class="card">
+        <form
+          id="regForm"
+          class="form"
+          data-kind="tamu"
+          enctype="multipart/form-data"
+        >
+          <label
+            >Nama lengkap *<input
+              name="nama"
+              required
+              maxlength="150"
+              autocomplete="name"
+          /></label>
+          <label
+            >Jabatan *<input name="jabatan" required maxlength="150"
+          /></label>
+          <button type="submit">Kirim &amp; catat kehadiran</button>
+          <div class="msg" id="msg"></div>
+        </form>
+      </div>
+      <div class="card empty" id="done" hidden>
+        <h2 class="gt" style="margin: 0 0 6px">Terima kasih!</h2>
+        <p>Kehadiranmu sudah tercatat. Selamat menikmati Expo.</p>
+      </div>
+    </main>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/register.js"></script>
+  </body>
+</html>

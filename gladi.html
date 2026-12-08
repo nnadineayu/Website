@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presensi Panitia – Gladi Expo 2026</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Lato:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <main class="narrow">
+      <span class="tag">Presensi Panitia</span>
+      <h1><span class="gt">Gladi</span> Bersih</h1>
+      <p class="sub">
+        “Creative Minds, Digital Realities” — Expo Pendidikan Multimedia
+      </p>
+      <div class="card">
+        <form
+          id="regForm"
+          class="form"
+          data-kind="panitia"
+          enctype="multipart/form-data"
+        >
+          <label
+            >Nama lengkap *<input
+              name="nama"
+              required
+              maxlength="150"
+              autocomplete="name"
+          /></label>
+          <label
+            >Jabatan / divisi *
+            <select name="jabatan" required>
+              <option value="">Pilih jabatan / divisi</option>
+              <option value="Steering Committee">Steering Committee</option>
+              <option value="Ketua Pelaksana">Ketua Pelaksana</option>
+              <option value="Sekretaris">Sekretaris</option>
+              <option value="Bendahara">Bendahara</option>
+              <option value="Divisi Acara">Divisi Acara</option>
+              <option value="Divisi Pameran">Divisi Pameran</option>
+              <option value="Divisi Humas">Divisi Humas</option>
+              <option value="Divisi Logistik">Divisi Logistik</option>
+              <option value="Divisi Konsumsi">Divisi Konsumsi</option>
+              <option value="Divisi Sponda">Divisi Sponda</option>
+              <option value="Divisi Kesehatan">Divisi Kesehatan</option>
+              <option value="Divisi Desain">Divisi Desain</option>
+              <option value="Divisi Pubdok">Divisi Pubdok</option>
+              <option value="Divisi Operator">Divisi Operator</option>
+              <option value="Divisi Dekorasi">Divisi Dekorasi</option>
+            </select>
+          </label>
+          <label
+            >Bukti kehadiran (foto) *<input
+              name="foto"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              required
+          /></label>
+          <button type="submit">Kirim</button>
+          <div class="msg" id="msg"></div>
+        </form>
+      </div>
+      <div class="card empty" id="done" hidden>
+        <h2 class="gt" style="margin: 0 0 6px">Terima kasih</h2>
+        <p>Kehadiranmu sudah tercatat, semangat gladinyaa!</p>
+      </div>
+    </main>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/register.js"></script>
+  </body>
+</html>
