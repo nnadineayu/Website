@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presensi Expo 2026</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Lato:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <main class="narrow">
+      <span class="tag">Expo Pendidikan Multimedia 2026</span>
+      <h1>Login <span class="gt">Admin</span></h1>
+      <p class="sub">
+        Masuk untuk membuka dashboard presensi Expo Pendidikan Multimedia.
+      </p>
+      <div class="card">
+        <form id="loginForm" class="form">
+          <label
+            >Username<input id="u" autocomplete="username" required
+          /></label>
+          <label
+            >Password<input
+              id="p"
+              type="password"
+              autocomplete="current-password"
+              required
+          /></label>
+          <button type="submit">Masuk</button>
+          <div class="msg" id="msg"></div>
+        </form>
+      </div>
+    </main>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/login.js"></script>
+  </body>
+</html>
