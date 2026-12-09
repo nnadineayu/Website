@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 const API_BASE =
   "https://coins-attachments-remain-firewall.trycloudflare.com/expo";
-=======
-const API_BASE = "http://localhost/expo";
->>>>>>> 2f8ba31bb68e8a233a2c94341f07e5c90c2028c0
 
 const $ = (s) => document.querySelector(s);
 function apiUrl(path) {
