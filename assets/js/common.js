@@ -1,13 +1,39 @@
-const API_BASE =
-  "https://coins-attachments-remain-firewall.trycloudflare.com/expo";
+const REMOTE_CONFIG_URL =
+  "https://gist.githubusercontent.com/nnadineayu/31c3bd09aaef7073c7a2118752849650/raw/888bd4b765a369886f875769cde4895c8eee7267/expo-config.json";
+
+let API_BASE = "";
+
+let apiConfigPromise = null;
+
+function ensureApiReady() {
+  if (!apiConfigPromise) {
+    apiConfigPromise = (async () => {
+      try {
+        const res = await fetch(`${REMOTE_CONFIG_URL}?t=${Date.now()}`);
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg.api_base_url) {
+            API_BASE = cfg.api_base_url.trim().replace(/\/+$/, "");
+          }
+        }
+      } catch (e) {
+        // Tetap gunakan fallback jika gagal memuat config dari Gist
+      }
+    })();
+  }
+  return apiConfigPromise;
+}
 
 const $ = (s) => document.querySelector(s);
+
 function apiUrl(path) {
   return /^https?:\/\//i.test(path)
     ? path
     : API_BASE.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
 }
+
 async function api(url, opt = {}) {
+  await ensureApiReady();
   const r = await fetch(apiUrl(url), { credentials: "include", ...opt });
   const t = await r.text();
   let d;
@@ -24,6 +50,7 @@ async function api(url, opt = {}) {
     });
   return d;
 }
+
 function h(tag, props, ...kids) {
   const e = document.createElement(tag);
   for (const k in props || {}) {

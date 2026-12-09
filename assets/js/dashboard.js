@@ -8,8 +8,10 @@ const post = (a, body) =>
     body: JSON.stringify(body || {}),
   });
 
-const expLink = $('a[href*="action=export"]');
-if (expLink) expLink.href = apiUrl("api/attendees.php?action=export");
+ensureApiReady().then(() => {
+  const expLink = $('a[href*="action=export"]');
+  if (expLink) expLink.href = apiUrl("api/attendees.php?action=export");
+});
 
 async function load() {
   try {
