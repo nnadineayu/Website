@@ -1,5 +1,5 @@
 const REMOTE_CONFIG_URL =
-  "https://gist.githubusercontent.com/nnadineayu/31c3bd09aaef7073c7a2118752849650/raw/888bd4b765a369886f875769cde4895c8eee7267/expo-config.json";
+  "https://gist.githubusercontent.com/nnadineayu/31c3bd09aaef7073c7a2118752849650/raw/63f3c8177361eaea3a2200c4b1b35f8cd6c6ad17/expo-config.json";
 
 let API_BASE = "";
 
